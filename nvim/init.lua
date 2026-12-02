@@ -3,13 +3,17 @@
 -- Plugins use the built-in vim.pack; versions are pinned in nvim-pack-lock.json.
 
 vim.g.mapleader = ','
+-- nvim-tree replaces netrw, so `nvim .` opens the tree.
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
 
 -- Plugins ---------------------------------------------------------------------
 local gh = function(repo) return 'https://github.com/' .. repo end
 vim.pack.add({
   gh('tanvirtin/monokai.nvim'),          -- vim-monokai, with treesitter/LSP colors
   gh('itchyny/lightline.vim'),
-  gh('preservim/nerdtree'),
+  gh('nvim-tree/nvim-tree.lua'),         -- replaces NERDTree
+  gh('nvim-tree/nvim-web-devicons'),     -- file icons; needs a Nerd Font in the terminal
   gh('nvim-lua/plenary.nvim'),
   gh('nvim-telescope/telescope.nvim'),   -- replaces ctrlp + ack.vim
   { src = gh('nvim-treesitter/nvim-treesitter'), version = 'main' }, -- replaces the syntax plugins
@@ -122,7 +126,7 @@ require('conform').setup({
 })
 
 -- Plugin settings ----------------------------------------------------------------
-vim.g.NERDTreeShowHidden = 1
+require('nvim-tree').setup()
 
 -- Django macros
 vim.fn.setreg('m', 'iclass (models.Model):jkbbbbbi')
@@ -149,7 +153,7 @@ map('n', '<C-p>', telescope.find_files)
 map('n', '<leader>s', telescope.live_grep)
 map('n', 'K', telescope.grep_string) -- grep word under cursor
 
-map('n', '<leader>n', '<cmd>NERDTreeToggle<cr>')
+map('n', '<leader>n', '<cmd>NvimTreeToggle<cr>')
 map('n', '<leader>u', '<cmd>Undotree<cr>')
 
 map('n', '<leader>gs', '<cmd>G<cr>')
