@@ -165,3 +165,15 @@ map('n', '<leader>D', vim.lsp.buf.type_definition)
 map('n', '<leader>r', vim.lsp.buf.references)
 map('n', '<leader>en', function() vim.diagnostic.jump({ count = 1, float = true }) end)
 map('n', '<leader>ef', function() require('conform').format({ lsp_format = 'fallback' }) end)
+
+-- :RunTs (or :runts) saves and runs the current file with tsx in a terminal split,
+-- from nvim's working directory.
+vim.api.nvim_create_user_command('RunTs', function()
+  local file = vim.api.nvim_buf_get_name(0)
+  vim.cmd('update')
+  vim.cmd('botright new')
+  vim.fn.jobstart({ 'npx', 'tsx', file }, { term = true })
+end, {})
+map('ca', 'runts', function()
+  return vim.fn.getcmdtype() == ':' and vim.fn.getcmdline() == 'runts' and 'RunTs' or 'runts'
+end, { expr = true })
