@@ -71,7 +71,8 @@ vim.api.nvim_create_autocmd('BufReadPost', {
 -- Treesitter --------------------------------------------------------------------
 require('nvim-treesitter').install({
   'bash', 'css', 'dockerfile', 'graphql', 'hcl', 'html', 'javascript', 'json',
-  'lua', 'markdown', 'prisma', 'python', 'terraform', 'tsx', 'typescript', 'yaml',
+  'lua', 'markdown', 'prisma', 'python', 'rust', 'terraform', 'toml', 'tsx',
+  'typescript', 'yaml',
 })
 vim.api.nvim_create_autocmd('FileType', {
   callback = function() pcall(vim.treesitter.start) end, -- no-op when there is no parser
@@ -91,7 +92,9 @@ registry.refresh(function()
   end
 end)
 
-vim.lsp.enable({ 'ts_ls', 'eslint', 'pyright', 'graphql', 'terraformls', 'prismals' })
+-- rust_analyzer comes from rustup (`rustup component add rust-analyzer`), not mason,
+-- so it matches the installed toolchain.
+vim.lsp.enable({ 'ts_ls', 'eslint', 'pyright', 'graphql', 'terraformls', 'prismals', 'rust_analyzer' })
 vim.diagnostic.config({ underline = false, virtual_text = true }) -- like ALE with highlights off
 
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -112,6 +115,7 @@ require('conform').setup({
     typescriptreact = { 'prettier' },
     graphql = { 'prettier' },
     python = { 'isort', 'yapf' },
+    rust = { 'rustfmt' },
     terraform = { 'terraform_fmt' },
   },
   format_on_save = { timeout_ms = 2000, lsp_format = 'fallback' },
