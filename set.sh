@@ -11,5 +11,7 @@ sudo pip install --no-cache-dir virtualenv
 sudo pip install --no-cache-dir virtualenvwrapper
 #copy .files to home folder
 find . -type f | awk -F"/" '$NF~ /^\..*$/ {system("rm -f ~/"$NF" && ln -s $(pwd)/"$NF" ~/"$NF)}'
+#link neovim config
+mkdir -p ~/.config && ln -sfn $(pwd)/nvim ~/.config/nvim
 #reload bashrc file.
 source ~/.bashrc
